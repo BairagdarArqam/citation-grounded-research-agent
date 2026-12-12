@@ -11,7 +11,7 @@ else
     PY := .venv/bin/python
 endif
 
-.PHONY: setup test lint format run eval eval-holdout
+.PHONY: setup test lint format smoke-llm run eval eval-holdout
 
 setup:
 	$(BOOTSTRAP_PY) -m venv .venv
@@ -28,6 +28,10 @@ lint:
 format:
 	$(PY) -m ruff check --fix .
 	$(PY) -m ruff format .
+
+# Manual check against the real LLM API(s): needs keys in .env and network access.
+smoke-llm:
+	$(PY) scripts/llm_smoke.py
 
 run:
 	@echo "Not implemented yet (Phase 3)."
