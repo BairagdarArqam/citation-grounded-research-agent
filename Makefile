@@ -3,7 +3,9 @@
 
 ifeq ($(OS),Windows_NT)
     BOOTSTRAP_PY := py -3.11
-    PY := .venv\Scripts\python.exe
+    # Forward slashes + quotes: works whether make runs the line via cmd.exe or Git's sh.exe
+    # (sh would treat backslashes as escapes: .venv\Scripts -> .venvScripts).
+    PY := ".venv/Scripts/python.exe"
 else
     BOOTSTRAP_PY := python3.11
     PY := .venv/bin/python
