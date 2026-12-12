@@ -49,3 +49,11 @@ A running log: what was decided, why, and what else was considered.
   fails loudly.
 - **Alternatives:** `pytest-socket` plugin (same idea, but an extra dependency for ~10 lines
   of code); no guard (easy to leak a real API call into CI).
+
+### D-007 LF line endings everywhere (`.gitattributes`)
+- **What:** `* text=auto eol=lf`; only `.bat/.cmd/.ps1` keep CRLF; images/PDFs marked binary.
+- **Why:** development is on Windows, where git would otherwise check files out with CRLF.
+  A Makefile or shell script with CRLF breaks inside a Linux Docker container (Phase 6).
+  A `.gitattributes` file is committed, so the rule applies to every clone, unlike each
+  developer's own `core.autocrlf` setting.
+- **Alternatives:** rely on `core.autocrlf` (per-machine, easy to get wrong).
