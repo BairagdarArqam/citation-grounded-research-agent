@@ -1,0 +1,6 @@
+Your previous reply could not be used because it did not match the required JSON Schema.
+
+Problems found:
+$errors
+
+Reply again with the complete, corrected JSON object only.
