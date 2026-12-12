@@ -4,14 +4,14 @@ Project rule: tests must never call real LLMs or APIs. The fixture below enforce
 in code, so a forgotten fake fails loudly instead of silently hitting the network.
 """
 
+import socket
+
 import pytest
 
 
 @pytest.fixture(autouse=True)
 def block_network(monkeypatch):
     """Make every test fail if it tries to open a network connection.
-
-    TODO(you): implement this fixture.
 
     Requirements:
     - Applies to every test automatically (``autouse=True`` already does this).
@@ -29,3 +29,9 @@ def block_network(monkeypatch):
 
     Tests for this fixture are in ``tests/test_network_guard.py``.
     """
+
+    def _refuse(*args, **kwargs):
+        raise RuntimeError("Network access is disabled in tests")
+
+    monkeypatch.setattr(socket.socket, "connect", _refuse)
+    monkeypatch.setattr(socket.socket, "connect_ex", _refuse)
