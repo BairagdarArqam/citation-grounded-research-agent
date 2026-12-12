@@ -32,7 +32,9 @@ A running log: what was decided, why, and what else was considered.
 - **What:** a `Makefile` with `setup / test / lint / format / run / eval / eval-holdout`;
   it detects Windows and uses `.venv\Scripts\python.exe` vs `.venv/bin/python`.
 - **Why:** `make` is the convention reviewers expect, and it also works inside Docker/CI.
-  Development machine is Windows, so GnuWin32 make is installed there.
+  Development machine is Windows, so GNU Make 4.4.1 is installed there via
+  `winget install ezwinports.make` (chosen over `GnuWin32.Make` 3.81 from 2006: newer,
+  and winget adds it to PATH automatically).
 - **Alternatives:** a PowerShell `tasks.ps1` (Windows-only), `invoke`/`nox`/`just`
   (an extra dependency for little gain).
 
